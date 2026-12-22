@@ -1,0 +1,47 @@
+final body mesh: faces 62276 verts 31138 volume 102655.3 mm3 (original file 111998.8 )
+
+=== 1. MESH HEALTH ===
+lamp body: watertight=True  winding_consistent=True  volume=102655.3 mm3 (>0: True)  shells=1  degenerate_faces=0  euler=0  faces=62276
+nameplate: watertight=True  winding_consistent=True  volume=3144.8 mm3 (>0: True)  shells=1  degenerate_faces=0  euler=2  faces=412
+lamp body: edges=93414  edges not shared by exactly 2 faces = 0
+nameplate: edges=618  edges not shared by exactly 2 faces = 0
+
+=== 2. TOP CONNECTOR GROOVES vs the ORIGINAL 3MF ===
+surface z>21 original -> new : max 0.00 um, mean 0.000 um  (25988 points)
+surface z>21 new -> original : max 0.00 um, mean 0.000 um  (26104 points)
+z=24.0: openings (area mm2, centre x, centre y, perimeter) orig=[(157.323, -0.168, 12.337, 45.086)]
+            new =[(157.323, -0.168, 12.337, 45.086)]   -> identical: True
+z=28.0: openings (area mm2, centre x, centre y, perimeter) orig=[(157.404, -0.168, 12.337, 45.093)]
+            new =[(157.404, -0.168, 12.337, 45.093)]   -> identical: True
+z=29.5: openings (area mm2, centre x, centre y, perimeter) orig=[(15.021, -8.625, 7.782, 15.244), (15.023, 8.181, 7.852, 15.243), (157.428, -0.168, 12.337, 45.095)]
+            new =[(15.021, -8.625, 7.782, 15.244), (15.023, 8.181, 7.852, 15.243), (157.428, -0.168, 12.337, 45.095)]   -> identical: True
+z=30.5: openings (area mm2, centre x, centre y, perimeter) orig=[(15.035, -8.625, 7.785, 15.248), (15.038, 8.181, 7.854, 15.246), (157.441, -0.168, 12.337, 45.097)]
+            new =[(15.035, -8.625, 7.785, 15.248), (15.038, 8.181, 7.854, 15.246), (157.441, -0.168, 12.337, 45.097)]   -> identical: True
+z=31.8: openings (area mm2, centre x, centre y, perimeter) orig=[(15.044, -8.625, 7.786, 15.252), (15.047, 8.181, 7.856, 15.25), (157.457, -0.168, 12.337, 45.099)]
+            new =[(15.044, -8.625, 7.786, 15.252), (15.047, 8.181, 7.856, 15.25), (157.457, -0.168, 12.337, 45.099)]   -> identical: True
+two small connector grooves, centre-to-centre distance: original 16.806 mm, new 16.806 mm
+
+=== 3. NOTHING CHANGED OUTSIDE THE NAMEPLATE ZONE ===
+new surface outside zone -> original : max 0.00 um, mean 0.000 um (48338 pts)
+   worst point (world x,y,z): [5.78, 9.71, 14.71]  local (a,b,c): [5.78, 18.34, -15.53]
+   points further than 0.05 mm from the original outside the zone: 0
+original surface outside zone -> new : max 0.00 um, mean 0.000 um (45590 pts)
+overall size  original [81.01, 64.1, 64.13]  new [81.01, 61.87, 64.13] (X,Y,Z mm)
+material removed for the slot: 8846 mm3 (7.9% of the body)
+
+=== 4. NAMEPLATE FIT ===
+plate body (without nubs) overlap with the lamp when seated: 0.0000 mm3  (must be 0)
+friction nubs overlap with the walls: 0.996 mm3  (4 nubs, ~0.1 mm interference each: this is the intentional snug fit)
+insertion path (plate slid 0.5..39.5 mm straight out of the slot): clear = True  worst overlap 0.0000 mm3
+gap between plate edge faces and slot walls: min 0.200 mm, median 0.334 mm (design 0.2 mm per side; the hand lobes/lip hold it)
+nameplate size incl. nubs 42.60 x 25.00 x 3.00 mm; body without nubs 42.0 x 25.0 x 3.0 mm; slot 42.4 x 25.4 mm
+
+=== 5. PRINTABILITY OF THE NEW SURFACES ===
+new surface area 1965 mm2; steeper than 45 deg overhang (needs support): 0.00 mm2; between 45 and 60 deg: 125.2 mm2
+solid material behind the slot floor (to the wire channel / back): min 11.9 mm, mean 29.2 mm  (135/135 probes)
+plate: print flat, front face down or up, 0.2 mm layers, no supports (nubs overhang < 0.3 mm)
+
+=== EXPORT ===
+rear cable-hole cylinder (negative part) world-in-object bounds [[-2.78, 13.77, 4.37], [2.22, 31.77, 9.37]]
+STL body with cable hole baked in: watertight=True volume=102473.0 (hole removed 182.3 mm3)
+wrote ['Lamp body - nameplate slot.3mf', 'Lamp body - nameplate slot.stl', 'Nameplate.3mf', 'Nameplate.stl', 'Preview - empty slot.png', 'Preview - fit cross-sections.png', 'Preview - with nameplate.png', 'Verification report.txt']
