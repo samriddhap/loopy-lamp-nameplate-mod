@@ -1,0 +1,51 @@
+Version A - hands over plate (46x26)
+final body mesh: faces 60538 volume 101577.6 mm3 (original file 111998.8 )
+
+=== 1. MESH HEALTH ===
+lamp body: watertight=True  winding_consistent=True  volume=101577.6 mm3 (>0: True)  shells=1  degenerate_faces=0  faces=60538
+nameplate: watertight=True  winding_consistent=True  volume=3608.8 mm3 (>0: True)  shells=1  degenerate_faces=0  faces=268
+lamp body: edges=90807  edges not shared by exactly 2 faces = 0
+nameplate: edges=402  edges not shared by exactly 2 faces = 0
+
+=== 2. TOP CONNECTOR GROOVES vs the ORIGINAL 3MF ===
+new cut surfaces span world z = -19.76 .. 26.86 mm, y = -20.7 .. -3.3 mm (connector grooves start above z = 28 and sit at y = +7 .. +9)
+surface z>27 original -> new : max 0.00 um, mean 0.000 um  (25185 points)
+surface z>27 new -> original : max 0.00 um, mean 0.000 um  (24721 points)
+z=24.0: openings (area mm2, centre x, centre y, perimeter) orig=[(157.323, -0.168, 12.337, 45.086)]
+        new =[(157.323, -0.168, 12.337, 45.086)]   -> identical: True
+z=28.0: openings (area mm2, centre x, centre y, perimeter) orig=[(157.404, -0.168, 12.337, 45.093)]
+        new =[(157.404, -0.168, 12.337, 45.093)]   -> identical: True
+z=29.5: openings (area mm2, centre x, centre y, perimeter) orig=[(15.021, -8.625, 7.782, 15.244), (15.023, 8.181, 7.852, 15.243), (157.428, -0.168, 12.337, 45.095)]
+        new =[(15.021, -8.625, 7.782, 15.244), (15.023, 8.181, 7.852, 15.243), (157.428, -0.168, 12.337, 45.095)]   -> identical: True
+z=30.5: openings (area mm2, centre x, centre y, perimeter) orig=[(15.035, -8.625, 7.785, 15.248), (15.038, 8.181, 7.854, 15.246), (157.441, -0.168, 12.337, 45.097)]
+        new =[(15.035, -8.625, 7.785, 15.248), (15.038, 8.181, 7.854, 15.246), (157.441, -0.168, 12.337, 45.097)]   -> identical: True
+z=31.8: openings (area mm2, centre x, centre y, perimeter) orig=[(15.044, -8.625, 7.786, 15.252), (15.047, 8.181, 7.856, 15.25), (157.457, -0.168, 12.337, 45.099)]
+        new =[(15.044, -8.625, 7.786, 15.252), (15.047, 8.181, 7.856, 15.25), (157.457, -0.168, 12.337, 45.099)]   -> identical: True
+two small connector grooves, centre-to-centre distance: original 16.806 mm, new 16.806 mm
+
+=== 3. NOTHING CHANGED OUTSIDE THE NAMEPLATE ZONE ===
+new surface outside zone -> original : max 190.00 um, mean 0.011 um (41912 pts)
+   points further than 0.05 mm from the original outside the zone: 4
+original surface outside zone -> new : max 189.56 um, mean 0.006 um (40512 pts)
+overall size  original [81.01, 64.1, 64.13]  new [81.01, 61.87, 64.13] (X,Y,Z mm)
+material removed for the slot: 9924 mm3 (8.9% of the body)
+
+=== 4. NAMEPLATE FIT ===
+plate overlap with the lamp when seated: 0.0000 mm3  (must be 0)
+insertion/removal path: lift the plate 6.9 mm, pull it straight forward 40 mm (and the reverse): colliding steps = 0  (0 = free path)
+seated plate pushed 0.8 mm forward hits the hands (holds it): 8.71 mm3 > 0 : True
+plate lifted only half way cannot come out: 36.74 mm3 > 0 : True
+gap between plate side edges and the groove: min 0.200 mm, median 0.200 mm (design 0.2 mm per side)
+gap between plate front face and the hand lips: min 0.309 mm, median 0.400 mm
+nameplate size 46.40 x 26.00 x 3.00 mm; groove behind the hands 46.8 wide, 3.4 deep; opening between the hands 41.6 wide; hands overlap the plate face by 2.4 mm per side
+
+=== 5. PRINTABILITY OF THE NEW SURFACES ===
+new surface area 2734 mm2; steeper than 45 deg overhang (needs support): 0.00 mm2; between 45 and 60 deg: 135.2 mm2
+solid material behind the slot floor: min 11.7 mm, mean 29.5 mm (135/135 probes)
+   hand wall thickness outside the groove, side -1: min 0.89 mm; by height above slot bottom (2,3,4..): [0.9, 2.4, 3.5, 4.4, 5.0, 5.5, 5.9, 6.1, 6.3, 6.3]
+   hand wall thickness outside the groove, side +1: min 0.90 mm; by height above slot bottom (2,3,4..): [0.9, 2.5, 3.6, 4.4, 5.0, 5.5, 5.9, 6.1, 6.2, 6.3]
+plate: print flat with the front face up, 0.2 mm layers, no supports
+
+=== EXPORT ===
+STL body with cable hole baked in: watertight=True volume=101395.2
+wrote ['Lamp body - nameplate slot.3mf', 'Lamp body - nameplate slot.stl', 'Nameplate.3mf', 'Nameplate.stl', 'Verification report.txt']
